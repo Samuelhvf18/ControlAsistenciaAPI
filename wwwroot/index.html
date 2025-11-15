@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unifranz - Control de Asistencia</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Unifranz</h1>
+            <h2>Reportes y Estadísticas</h2>
+        </header>
+
+        <!-- Navegación -->
+        <nav class="nav-tabs">
+            <button class="tab-button active" onclick="openTab('reportes')">Reportes por Carrera</button>
+            <button class="tab-button" onclick="openTab('quejas')">Quejas y Reclamos</button>
+        </nav>
+
+        <!-- Contenido de pestañas -->
+        <div class="tab-content">
+            <!-- Pestaña 1: Reportes por Carrera y Periodo -->
+            <div id="reportes" class="tab-pane active">
+                <div class="card">
+                    <h3>REPORTES POR CARRERA Y PERIODO</h3>
+
+                    <form id="formReporte" class="form">
+                        <div class="form-group">
+                            <label for="carrera">Carrera:</label>
+                            <select id="carrera" name="carrera" required>
+                                <option value="">Seleccione una carrera</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="periodo">Periodo:</label>
+                            <select id="periodo" name="periodo" required>
+                                <option value="">Seleccione un periodo</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn-primary">
+                            Generar Reporte
+                        </button>
+                    </form>
+
+                    <!-- Resultados del reporte -->
+                    <div id="resultadosReporte" class="resultados" style="display: none;">
+                        <h4>Resultados del Reporte</h4>
+                        <div id="contenidoReporte"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pestaña 2: Quejas y Reclamos -->
+            <div id="quejas" class="tab-pane">
+                <div class="card">
+                    <h3>SECCIÓN DE QUEJAS O RECLAMOS</h3>
+
+                    <form id="formQueja" class="form">
+                        <div class="form-group">
+                            <label for="docente">Docente:</label>
+                            <select id="docente" name="docente" required>
+                                <option value="">Seleccione un docente</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="carreraQueja">Carrera relacionada:</label>
+                            <select id="carreraQueja" name="carreraQueja" required>
+                                <option value="">Seleccione una carrera</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="periodoQueja">Periodo académico:</label>
+                            <select id="periodoQueja" name="periodoQueja" required>
+                                <option value="">Seleccione un periodo</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tipoQueja">Tipo:</label>
+                            <select id="tipoQueja" name="tipoQueja" required>
+                                <option value="">Seleccione tipo</option>
+                                <option value="Queja">Queja</option>
+                                <option value="Reclamo">Reclamo</option>
+                                <option value="Sugerencia">Sugerencia</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tituloQueja">Título:</label>
+                            <input type="text" id="tituloQueja" name="tituloQueja" required
+                                   placeholder="Ingrese el título de la queja o reclamo">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="descripcionQueja">Escriba su queja o reclamo:</label>
+                            <textarea id="descripcionQueja" name="descripcionQueja"
+                                      rows="6" required
+                                      placeholder="Describa detalladamente su queja o reclamo..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fechaIncidente">Fecha del incidente (opcional):</label>
+                            <input type="date" id="fechaIncidente" name="fechaIncidente">
+                        </div>
+
+                        <button type="submit" class="btn-primary">
+                            Enviar Queja/Reclamo
+                        </button>
+                    </form>
+
+                    <!-- Mensaje de confirmación -->
+                    <div id="mensajeConfirmacion" class="mensaje" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
